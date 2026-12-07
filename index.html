@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PDFForge — Private Client-Side PDF Toolkit</title>
+  <title>ZenithFolio PDF — Private Client-Side PDF Toolkit</title>
+  <meta name="description" content="ZenithFolio PDF: Compress, merge, split, convert images to PDF, extract pages as PNG/JPG, and stamp watermarks 100% locally in your browser with zero server uploads." />
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- pdf-lib for creating/modifying PDFs -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -38,11 +39,11 @@
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('compress')">
-        <div class="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
-          P
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          Z
         </div>
         <div>
-          <span class="font-bold text-lg tracking-tight text-slate-900">PDFForge</span>
+          <span class="font-bold text-lg tracking-tight text-slate-900">ZenithFolio PDF</span>
           <span class="ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">100% Local</span>
         </div>
       </div>
@@ -50,7 +51,7 @@
         <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
         </svg>
-        Files never leave your browser
+        Zero uploads • Processed on your device
       </div>
     </div>
   </header>
@@ -59,11 +60,14 @@
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
     <!-- Hero -->
     <div class="text-center mb-8">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold mb-3">
+        Zenith Workspace • Browser-Only Document Suite
+      </div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
-        Fast, Private PDF Tools
+        ZenithFolio PDF Toolkit
       </h1>
       <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base">
-        Compress, merge, split, convert, and watermark PDFs directly on your device with zero server uploads.
+        Compress, merge, split, convert, and watermark PDF documents directly inside your browser without uploading sensitive files to any server.
       </p>
     </div>
 
@@ -203,7 +207,7 @@
     <section id="panel-img2pdf" class="tool-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
       <div class="mb-6">
         <h2 class="text-xl font-bold text-slate-900">Images to PDF</h2>
-        <p class="text-sm text-slate-500">Convert JPG and PNG images into a clean multi-page PDF document.</p>
+        <p class="text-sm text-slate-500">Convert JPG, PNG, and WebP images into a clean multi-page PDF document.</p>
       </div>
 
       <div id="img2pdfDrop" class="drop-zone border-2 border-dashed border-slate-300 rounded-xl p-8 text-center cursor-pointer hover:border-indigo-400 transition mb-6">
@@ -327,7 +331,7 @@
   </main>
 
   <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-    PDFForge — Powered client-side by pdf-lib, PDF.js, and JSZip. Zero data uploaded.
+    ZenithFolio PDF — Client-side document toolkit built by Zenith. Files never leave your browser.
   </footer>
 
   <script>
@@ -550,7 +554,7 @@
           copiedPages.forEach(page => mergedPdf.addPage(page));
         }
         const outBytes = await mergedPdf.save();
-        triggerDownload(new Blob([outBytes], { type: 'application/pdf' }), 'merged_document.pdf');
+        triggerDownload(new Blob([outBytes], { type: 'application/pdf' }), 'zenithfolio_merged.pdf');
         showStatus(`Merged ${mergeFiles.length} PDFs successfully!`, 'success');
       } catch (err) {
         showStatus('Error merging PDFs: ' + err.message, 'error');
@@ -714,7 +718,7 @@
         }
 
         const outBytes = await pdfDoc.save();
-        triggerDownload(new Blob([outBytes], { type: 'application/pdf' }), 'images_compiled.pdf');
+        triggerDownload(new Blob([outBytes], { type: 'application/pdf' }), 'zenithfolio_images.pdf');
         showStatus('PDF created successfully!', 'success');
       } catch (err) {
         showStatus('Error creating PDF: ' + err.message, 'error');
