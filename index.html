@@ -3,8 +3,95 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZenithFolio PDF — Private Client-Side PDF Toolkit</title>
-  <meta name="description" content="ZenithFolio PDF: Compress, merge, split, convert images to PDF, extract pages as PNG/JPG, and stamp watermarks 100% locally in your browser with zero server uploads." />
+  <title>ZenithFolio PDF — Free Private Browser PDF Toolkit (Compress, Merge, Split)</title>
+  <meta
+    name="description"
+    content="ZenithFolio PDF is a free, private client-side PDF toolkit. Compress PDFs, merge PDFs, split page ranges, convert images to PDF, export PDF pages as PNG or JPG, and add watermarks or page numbers directly in your browser."
+  />
+  <meta
+    name="keywords"
+    content="compress PDF online free, browser PDF toolkit, merge PDF files, split PDF pages, images to PDF, PDF to PNG JPG, add watermark to PDF, private PDF editor no upload"
+  />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://zenithfolio-pdf.vercel.app/" />
+
+  <!-- Open Graph (Social & Messaging Previews) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZenithFolio PDF" />
+  <meta property="og:url" content="https://zenithfolio-pdf.vercel.app/" />
+  <meta property="og:title" content="ZenithFolio PDF — Free Private Browser PDF Toolkit" />
+  <meta
+    property="og:description"
+    content="Compress, merge, split, convert images to PDF, render PDFs to images, and add watermarks or page numbers locally in your browser with zero file uploads."
+  />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZenithFolio PDF — Free Private Browser PDF Toolkit" />
+  <meta
+    name="twitter:description"
+    content="Private, client-side PDF tools that process files on your device without uploading them to a server."
+  />
+
+  <!-- Structured Data: WebApplication & FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "ZenithFolio PDF",
+        "url": "https://zenithfolio-pdf.vercel.app/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "browserRequirements": "Requires JavaScript and a modern HTML5 web browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Compress PDF with quality presets",
+          "Merge multiple PDF files into one document",
+          "Split PDF by custom page ranges or export all pages as ZIP",
+          "Convert JPG, PNG, and WebP images to PDF",
+          "Convert PDF pages into PNG or JPG images with ZIP download",
+          "Add diagonal text watermarks and page numbers to PDFs"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my PDF files uploaded to a server on ZenithFolio PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ZenithFolio PDF runs 100% client-side in your web browser using pdf-lib, PDF.js, and JSZip. Your files stay on your own device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is ZenithFolio PDF free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All six PDF tools—Compress, Merge, Split, Images to PDF, PDF to Images, and Watermark & Page Numbers—are free to use in your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What image formats can I convert to PDF or export from a PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can convert JPG, PNG, and WebP images into a PDF, and export PDF pages as PNG or JPG images individually or in a ZIP archive."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- pdf-lib for creating/modifying PDFs -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -38,7 +125,7 @@
   <!-- Navbar -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('compress')">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('compress')" role="button" tabindex="0" aria-label="ZenithFolio PDF Home">
         <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
           Z
         </div>
@@ -48,7 +135,7 @@
         </div>
       </div>
       <div class="text-xs sm:text-sm text-slate-500 hidden sm:flex items-center gap-1.5">
-        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
         </svg>
         Zero uploads • Processed on your device
@@ -59,42 +146,42 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
     <!-- Hero -->
-    <div class="text-center mb-8">
+    <section class="text-center mb-8" aria-labelledby="hero-heading">
       <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold mb-3">
         Zenith Workspace • Browser-Only Document Suite
       </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
+      <h1 id="hero-heading" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
         ZenithFolio PDF Toolkit
       </h1>
       <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base">
         Compress, merge, split, convert, and watermark PDF documents directly inside your browser without uploading sensitive files to any server.
       </p>
-    </div>
+    </section>
 
     <!-- Tool Navigation Tabs -->
-    <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-8 bg-slate-200/70 p-1.5 rounded-xl" id="toolTabs">
-      <button data-tab="compress" class="tab-btn active-tab py-2.5 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-white text-indigo-600 shadow-sm">
+    <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-8 bg-slate-200/70 p-1.5 rounded-xl" id="toolTabs" aria-label="PDF Tools">
+      <button type="button" data-tab="compress" class="tab-btn active-tab py-2.5 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-white text-indigo-600 shadow-sm">
         <span>🗜️</span> Compress
       </button>
-      <button data-tab="merge" class="tab-btn py-2.5 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+      <button type="button" data-tab="merge" class="tab-btn py-2.5 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
         <span>📑</span> Merge
       </button>
-      <button data-tab="split" class="tab-btn py-2.5 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+      <button type="button" data-tab="split" class="tab-btn py-2.5 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
         <span>✂️</span> Split
       </button>
-      <button data-tab="img2pdf" class="tab-btn py-2.5 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+      <button type="button" data-tab="img2pdf" class="tab-btn py-2.5 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
         <span>🖼️</span> Images → PDF
       </button>
-      <button data-tab="pdf2img" class="tab-btn py-2.5 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+      <button type="button" data-tab="pdf2img" class="tab-btn py-2.5 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
         <span>📸</span> PDF → Images
       </button>
-      <button data-tab="watermark" class="tab-btn py-2.5 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+      <button type="button" data-tab="watermark" class="tab-btn py-2.5 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
         <span>💧</span> Watermark
       </button>
     </nav>
 
     <!-- Status Toast -->
-    <div id="statusBanner" class="hidden mb-6 p-4 rounded-xl border text-sm font-medium flex items-center justify-between"></div>
+    <div id="statusBanner" role="status" aria-live="polite" class="hidden mb-6 p-4 rounded-xl border text-sm font-medium flex items-center justify-between"></div>
 
     <!-- ==================== 1. COMPRESS PDF ==================== -->
     <section id="panel-compress" class="tool-panel bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
@@ -104,7 +191,7 @@
       </div>
 
       <div id="compressDrop" class="drop-zone border-2 border-dashed border-slate-300 rounded-xl p-8 text-center cursor-pointer hover:border-indigo-400 transition mb-6">
-        <input type="file" id="compressInput" accept="application/pdf" class="hidden" />
+        <input type="file" id="compressInput" accept="application/pdf" class="hidden" aria-label="Select PDF file to compress" />
         <div class="text-3xl mb-2">📄</div>
         <p class="font-semibold text-slate-800">Click to select a PDF or drag & drop here</p>
         <p class="text-xs text-slate-400 mt-1" id="compressFileName">No file selected</p>
@@ -134,7 +221,7 @@
         </label>
       </div>
 
-      <button id="compressBtn" onclick="runCompress()" class="w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition flex items-center justify-center gap-2 disabled:opacity-50">
+      <button type="button" id="compressBtn" onclick="runCompress()" class="w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition flex items-center justify-center gap-2 disabled:opacity-50">
         <span>Compress & Download PDF</span>
       </button>
 
@@ -157,7 +244,7 @@
       </div>
 
       <div id="mergeDrop" class="drop-zone border-2 border-dashed border-slate-300 rounded-xl p-8 text-center cursor-pointer hover:border-indigo-400 transition mb-6">
-        <input type="file" id="mergeInput" accept="application/pdf" multiple class="hidden" />
+        <input type="file" id="mergeInput" accept="application/pdf" multiple class="hidden" aria-label="Select PDF files to merge" />
         <div class="text-3xl mb-2">📚</div>
         <p class="font-semibold text-slate-800">Click to add PDFs or drag & drop multiple files</p>
         <p class="text-xs text-slate-400 mt-1">Select 2 or more PDF files</p>
@@ -165,7 +252,7 @@
 
       <ul id="mergeList" class="space-y-2 mb-6"></ul>
 
-      <button onclick="runMerge()" class="w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+      <button type="button" onclick="runMerge()" class="w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
         Merge & Download PDF
       </button>
     </section>
@@ -178,7 +265,7 @@
       </div>
 
       <div id="splitDrop" class="drop-zone border-2 border-dashed border-slate-300 rounded-xl p-8 text-center cursor-pointer hover:border-indigo-400 transition mb-6">
-        <input type="file" id="splitInput" accept="application/pdf" class="hidden" />
+        <input type="file" id="splitInput" accept="application/pdf" class="hidden" aria-label="Select PDF file to split" />
         <div class="text-3xl mb-2">✂️</div>
         <p class="font-semibold text-slate-800">Select a PDF to split</p>
         <p class="text-xs text-slate-400 mt-1" id="splitFileInfo">No file selected</p>
@@ -186,19 +273,19 @@
 
       <div class="grid sm:grid-cols-2 gap-4 mb-6">
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Split Mode</label>
+          <label for="splitMode" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Split Mode</label>
           <select id="splitMode" onchange="toggleSplitRange()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
             <option value="range">Extract Custom Page Range (Single PDF)</option>
             <option value="all">Extract Every Page Separately (ZIP)</option>
           </select>
         </div>
         <div id="splitRangeWrapper">
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Page Ranges (e.g. 1-3, 5, 7-9)</label>
+          <label for="splitRangeInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Page Ranges (e.g. 1-3, 5, 7-9)</label>
           <input type="text" id="splitRangeInput" placeholder="e.g. 1-2, 4" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
         </div>
       </div>
 
-      <button onclick="runSplit()" class="w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+      <button type="button" onclick="runSplit()" class="w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
         Split & Download
       </button>
     </section>
@@ -211,7 +298,7 @@
       </div>
 
       <div id="img2pdfDrop" class="drop-zone border-2 border-dashed border-slate-300 rounded-xl p-8 text-center cursor-pointer hover:border-indigo-400 transition mb-6">
-        <input type="file" id="img2pdfInput" accept="image/jpeg,image/png,image/webp" multiple class="hidden" />
+        <input type="file" id="img2pdfInput" accept="image/jpeg,image/png,image/webp" multiple class="hidden" aria-label="Select images to convert to PDF" />
         <div class="text-3xl mb-2">🖼️</div>
         <p class="font-semibold text-slate-800">Click to select images or drag & drop</p>
         <p class="text-xs text-slate-400 mt-1">Supports JPG, PNG, and WebP</p>
@@ -219,7 +306,7 @@
 
       <div class="grid sm:grid-cols-2 gap-4 mb-6">
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Page Size</label>
+          <label for="imgPageSize" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Page Size</label>
           <select id="imgPageSize" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
             <option value="fit">Fit to Image Dimensions</option>
             <option value="a4">A4 (Portrait)</option>
@@ -227,7 +314,7 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Margin</label>
+          <label for="imgMargin" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Margin</label>
           <select id="imgMargin" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
             <option value="0">No Margin (0 pt)</option>
             <option value="20" selected>Small Margin (20 pt)</option>
@@ -238,7 +325,7 @@
 
       <ul id="img2pdfList" class="space-y-2 mb-6"></ul>
 
-      <button onclick="runImg2Pdf()" class="w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+      <button type="button" onclick="runImg2Pdf()" class="w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
         Create & Download PDF
       </button>
     </section>
@@ -251,7 +338,7 @@
       </div>
 
       <div id="pdf2imgDrop" class="drop-zone border-2 border-dashed border-slate-300 rounded-xl p-8 text-center cursor-pointer hover:border-indigo-400 transition mb-6">
-        <input type="file" id="pdf2imgInput" accept="application/pdf" class="hidden" />
+        <input type="file" id="pdf2imgInput" accept="application/pdf" class="hidden" aria-label="Select PDF file to convert into images" />
         <div class="text-3xl mb-2">📸</div>
         <p class="font-semibold text-slate-800">Select a PDF to convert into images</p>
         <p class="text-xs text-slate-400 mt-1" id="pdf2imgFileName">No file selected</p>
@@ -259,14 +346,14 @@
 
       <div class="grid sm:grid-cols-2 gap-4 mb-6">
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Image Format</label>
+          <label for="pdf2imgFormat" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Image Format</label>
           <select id="pdf2imgFormat" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
             <option value="image/png">PNG (Lossless)</option>
             <option value="image/jpeg">JPG (Compact)</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Resolution Scale</label>
+          <label for="pdf2imgScale" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Resolution Scale</label>
           <select id="pdf2imgScale" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
             <option value="1.5">Standard (1.5x)</option>
             <option value="2" selected>High Clarity (2.0x)</option>
@@ -275,7 +362,7 @@
         </div>
       </div>
 
-      <button onclick="runPdf2Img()" class="w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition mb-6">
+      <button type="button" onclick="runPdf2Img()" class="w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition mb-6">
         Render Pages & Download ZIP
       </button>
 
@@ -290,7 +377,7 @@
       </div>
 
       <div id="wmDrop" class="drop-zone border-2 border-dashed border-slate-300 rounded-xl p-8 text-center cursor-pointer hover:border-indigo-400 transition mb-6">
-        <input type="file" id="wmInput" accept="application/pdf" class="hidden" />
+        <input type="file" id="wmInput" accept="application/pdf" class="hidden" aria-label="Select PDF file to watermark or number" />
         <div class="text-3xl mb-2">💧</div>
         <p class="font-semibold text-slate-800">Select a PDF to stamp</p>
         <p class="text-xs text-slate-400 mt-1" id="wmFileName">No file selected</p>
@@ -298,11 +385,11 @@
 
       <div class="grid sm:grid-cols-2 gap-4 mb-6">
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Watermark Text (optional)</label>
+          <label for="wmText" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Watermark Text (optional)</label>
           <input type="text" id="wmText" value="CONFIDENTIAL" placeholder="Leave blank for none" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Page Number Format</label>
+          <label for="wmPageNum" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Page Number Format</label>
           <select id="wmPageNum" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
             <option value="none">No Page Numbers</option>
             <option value="page_x_of_y" selected>Page 1 of N (Bottom Center)</option>
@@ -311,11 +398,11 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Watermark Opacity (<span id="wmOpacityVal">25%</span>)</label>
+          <label for="wmOpacity" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Watermark Opacity (<span id="wmOpacityVal">25%</span>)</label>
           <input type="range" id="wmOpacity" min="5" max="80" value="25" oninput="document.getElementById('wmOpacityVal').textContent = this.value + '%'" class="w-full accent-indigo-600 mt-2" />
         </div>
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Watermark Color</label>
+          <label for="wmColor" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Watermark Color</label>
           <select id="wmColor" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
             <option value="gray">Slate Gray</option>
             <option value="red">Crimson Red</option>
@@ -324,9 +411,60 @@
         </div>
       </div>
 
-      <button onclick="runWatermark()" class="w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+      <button type="button" onclick="runWatermark()" class="w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
         Apply & Download PDF
       </button>
+    </section>
+
+    <!-- ==================== SEO FEATURE OVERVIEW & FAQ ==================== -->
+    <section class="mt-12 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8" aria-labelledby="features-heading">
+      <h2 id="features-heading" class="text-xl font-bold text-slate-900 mb-2">What You Can Do with ZenithFolio PDF</h2>
+      <p class="text-sm text-slate-600 mb-6">
+        Designed for students, creators, and professionals who want quick PDF edits without uploading contracts, invoices, or personal scans to third-party servers.
+      </p>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8 text-sm">
+        <article class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+          <h3 class="font-semibold text-slate-900 mb-1">Compress PDF Size</h3>
+          <p class="text-slate-600">Shrink large PDFs for email or upload limits using Extreme, Recommended, or Light compression presets.</p>
+        </article>
+        <article class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+          <h3 class="font-semibold text-slate-900 mb-1">Merge Multiple PDFs</h3>
+          <p class="text-slate-600">Combine reports, assignments, or receipts into a single PDF in your exact preferred order.</p>
+        </article>
+        <article class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+          <h3 class="font-semibold text-slate-900 mb-1">Split & Extract Pages</h3>
+          <p class="text-slate-600">Pull specific page ranges like <code class="text-xs bg-slate-200 px-1 py-0.5 rounded">1-3, 5</code> into a new PDF or export every page into a ZIP file.</p>
+        </article>
+        <article class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+          <h3 class="font-semibold text-slate-900 mb-1">Images to PDF Converter</h3>
+          <p class="text-slate-600">Turn JPG, PNG, and WebP photos into Fit, A4, or US Letter PDFs with adjustable margins.</p>
+        </article>
+        <article class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+          <h3 class="font-semibold text-slate-900 mb-1">PDF to PNG & JPG</h3>
+          <p class="text-slate-600">Preview pages visually and export crisp PNG or JPG images individually or as a ZIP archive.</p>
+        </article>
+        <article class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+          <h3 class="font-semibold text-slate-900 mb-1">Watermarks & Page Numbers</h3>
+          <p class="text-slate-600">Add diagonal text watermarks with custom opacity and color alongside automatic page numbering.</p>
+        </article>
+      </div>
+
+      <h2 class="text-lg font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+      <div class="space-y-4 text-sm">
+        <div>
+          <h3 class="font-semibold text-slate-900">Are my PDFs uploaded to a server?</h3>
+          <p class="text-slate-600 mt-1">No. Every tool runs locally in your browser using <code class="text-xs bg-slate-100 px-1 py-0.5 rounded">pdf-lib</code>, <code class="text-xs bg-slate-100 px-1 py-0.5 rounded">PDF.js</code>, and <code class="text-xs bg-slate-100 px-1 py-0.5 rounded">JSZip</code> so your documents remain on your device.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900">Is ZenithFolio PDF free to use?</h3>
+          <p class="text-slate-600 mt-1">Yes, you can use the browser tools directly without creating an account or paying a fee.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900">Why are very large PDFs slower on some devices?</h3>
+          <p class="text-slate-600 mt-1">Because rendering and rebuilding pages happens in your browser's memory, large multi-page files or high-resolution scales use more local RAM and CPU.</p>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -368,7 +506,7 @@
       } else {
         banner.classList.add('bg-indigo-50', 'border-indigo-200', 'text-indigo-800');
       }
-      banner.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.classList.add('hidden')" class="ml-4 font-bold opacity-60 hover:opacity-100">✕</button>`;
+      banner.innerHTML = `<span>${msg}</span><button type="button" onclick="this.parentElement.classList.add('hidden')" class="ml-4 font-bold opacity-60 hover:opacity-100">✕</button>`;
     }
 
     function triggerDownload(blob, filename) {
@@ -522,9 +660,9 @@
             <span class="text-xs text-slate-400 ml-2">(${formatBytes(file.size)})</span>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <button onclick="moveMergeItem(${idx}, -1)" class="px-2 py-1 text-xs rounded bg-white border hover:bg-slate-100" ${idx === 0 ? 'disabled opacity-40' : ''}>↑</button>
-            <button onclick="moveMergeItem(${idx}, 1)" class="px-2 py-1 text-xs rounded bg-white border hover:bg-slate-100" ${idx === mergeFiles.length - 1 ? 'disabled opacity-40' : ''}>↓</button>
-            <button onclick="removeMergeItem(${idx})" class="px-2 py-1 text-xs rounded bg-red-50 text-red-600 border border-red-200 hover:bg-red-100">✕</button>
+            <button type="button" onclick="moveMergeItem(${idx}, -1)" class="px-2 py-1 text-xs rounded bg-white border hover:bg-slate-100" ${idx === 0 ? 'disabled opacity-40' : ''}>↑</button>
+            <button type="button" onclick="moveMergeItem(${idx}, 1)" class="px-2 py-1 text-xs rounded bg-white border hover:bg-slate-100" ${idx === mergeFiles.length - 1 ? 'disabled opacity-40' : ''}>↓</button>
+            <button type="button" onclick="removeMergeItem(${idx})" class="px-2 py-1 text-xs rounded bg-red-50 text-red-600 border border-red-200 hover:bg-red-100">✕</button>
           </div>
         </li>
       `).join('');
@@ -652,7 +790,7 @@
             <span class="font-bold text-indigo-600 mr-2">#${idx + 1}</span>
             <span class="font-medium text-slate-800">${file.name}</span>
           </div>
-          <button onclick="img2pdfFiles.splice(${idx}, 1); renderImg2PdfList();" class="px-2 py-1 text-xs rounded bg-red-50 text-red-600 border border-red-200">✕</button>
+          <button type="button" onclick="img2pdfFiles.splice(${idx}, 1); renderImg2PdfList();" class="px-2 py-1 text-xs rounded bg-red-50 text-red-600 border border-red-200">✕</button>
         </li>
       `).join('');
     }
@@ -765,7 +903,7 @@
           const card = document.createElement('div');
           card.className = 'border border-slate-200 rounded-xl p-2 bg-slate-50 text-center';
           card.innerHTML = `
-            <img src="${dataUrl}" class="w-full h-36 object-contain rounded-lg bg-white mb-2 border" />
+            <img src="${dataUrl}" alt="Page ${i} preview of ${baseName}" class="w-full h-36 object-contain rounded-lg bg-white mb-2 border" />
             <a href="${dataUrl}" download="${imgName}" class="text-xs font-semibold text-indigo-600 hover:underline">Download Page ${i}</a>
           `;
           previews.appendChild(card);
